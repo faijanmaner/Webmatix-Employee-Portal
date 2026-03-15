@@ -1,0 +1,8 @@
+{
+  "name": "Webmatix Employee Management Portal",
+  "description": "A comprehensive cloud-based system for employee management, attendance tracking, task management, and payroll.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

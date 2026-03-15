@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Employee profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "employeeId": { "type": "string", "description": "Manually assigned ID" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["CEO", "HR", "Employee"] },
+        "dateOfJoining": { "type": "string", "format": "date" },
+        "officeNumber": { "type": "string" },
+        "personalNumber": { "type": "string" },
+        "officeEmail": { "type": "string", "format": "email" },
+        "personalEmail": { "type": "string", "format": "email" },
+        "address": { "type": "string" },
+        "profilePhoto": { "type": "string", "description": "URL to photo" },
+        "salary": { "type": "number", "description": "Monthly salary (CEO only)" },
+        "permissions": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "employeeId", "name", "role"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Daily attendance records",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "checkIn": { "type": "string", "format": "date-time" },
+        "checkOut": { "type": "string", "format": "date-time" },
+        "breaks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start": { "type": "string", "format": "date-time" },
+              "end": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "isOutsideOffice": { "type": "boolean" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "workingHours": { "type": "number" },
+        "isHalfDay": { "type": "boolean" }
+      },
+      "required": ["userId", "date"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Task management records",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "assignees": { "type": "array", "items": { "type": "string" } },
+        "primaryResponsibility": { "type": "string" },
+        "secondaryResponsibility": { "type": "string" },
+        "finalResponsibility": { "type": "string" },
+        "deadline": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "delayed"] },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "delayReason": { "type": "string" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["title", "deadline", "createdBy"]
+    },
+    "Leave": {
+      "title": "Leave",
+      "description": "Leave requests",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "type": { "type": "string", "enum": ["Half Day", "Full Day"] },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "isPaid": { "type": "boolean" }
+      },
+      "required": ["userId", "date", "type", "reason", "status"]
+    },
+    "DailyReport": {
+      "title": "DailyReport",
+      "description": "Daily work reports",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "workSummary": { "type": "string" },
+        "tasksCompleted": { "type": "string" },
+        "issuesFaced": { "type": "string" },
+        "nextPlan": { "type": "string" }
+      },
+      "required": ["userId", "date", "workSummary"]
+    },
+    "Holiday": {
+      "title": "Holiday",
+      "description": "Company holidays",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "name": { "type": "string" }
+      },
+      "required": ["date", "name"]
+    },
+    "FieldVisit": {
+      "title": "FieldVisit",
+      "description": "Field work tracking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "reason": { "type": "string" },
+        "notes": { "type": "string" },
+        "arrival": {
+          "type": "object",
+          "properties": {
+            "time": { "type": "string", "format": "date-time" },
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "photo": { "type": "string" }
+          }
+        },
+        "exit": {
+          "type": "object",
+          "properties": {
+            "time": { "type": "string", "format": "date-time" },
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "photo": { "type": "string" }
+          }
+        },
+        "returnToOffice": {
+          "type": "object",
+          "properties": {
+            "time": { "type": "string", "format": "date-time" },
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "photo": { "type": "string" }
+          }
+        }
+      },
+      "required": ["userId", "clientName"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global application settings",
+      "type": "object",
+      "properties": {
+        "lunchBreak": {
+          "type": "object",
+          "properties": {
+            "start": { "type": "string" },
+            "end": { "type": "string" }
+          }
+        },
+        "ceoRoleName": { "type": "string" },
+        "officeGeofence": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "radius": { "type": "number", "description": "Radius in meters" }
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "User", "description": "User profiles" },
+    "/attendance/{id}": { "schema": "Attendance", "description": "Attendance logs" },
+    "/tasks/{id}": { "schema": "Task", "description": "Task records" },
+    "/leaves/{id}": { "schema": "Leave", "description": "Leave requests" },
+    "/dailyReports/{id}": { "schema": "DailyReport", "description": "Daily reports" },
+    "/holidays/{id}": { "schema": "Holiday", "description": "Company holidays" },
+    "/fieldVisits/{id}": { "schema": "FieldVisit", "description": "Field visit logs" },
+    "/settings/global": { "schema": "Settings", "description": "Global settings" }
+  }
+}
